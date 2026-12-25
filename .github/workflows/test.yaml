@@ -5,6 +5,7 @@ on:
     paths:
       - 'lib/**'
       - '.github/workflows/test.yaml'
+      - 'Makefile'
 
 env:
   CI: true
