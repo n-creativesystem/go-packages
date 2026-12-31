@@ -5,9 +5,9 @@ import (
 	"log/slog"
 
 	"go.opentelemetry.io/contrib/bridges/otelslog"
+	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc"
 	"go.opentelemetry.io/otel/log"
-	"go.opentelemetry.io/otel/log/global"
 	"go.opentelemetry.io/otel/log/noop"
 	sdklog "go.opentelemetry.io/otel/sdk/log"
 )
@@ -43,13 +43,13 @@ func NewLoggerProvider(ctx context.Context, opts ...Option) (log.LoggerProvider,
 		cleanup = newCleanup(sdkLP.ForceFlush, sdkLP.Shutdown)
 		lp = sdkLP
 	}
-	global.SetLoggerProvider(lp)
+	otel.SetLoggerProvider(lp)
 	return lp, cleanup, nil
 }
 
 // NewSlogHandler はグローバルな LoggerProvider へログを送る slog.Handler を返す。
 // ctx に span が含まれている場合、trace_id / span_id がログに紐付けられる。
 func NewSlogHandler(opts ...otelslog.Option) slog.Handler {
-	opts = append([]otelslog.Option{otelslog.WithLoggerProvider(global.GetLoggerProvider())}, opts...)
+	opts = append([]otelslog.Option{otelslog.WithLoggerProvider(otel.GetLoggerProvider())}, opts...)
 	return otelslog.NewHandler(OpenTelemetryTracerName, opts...)
 }
