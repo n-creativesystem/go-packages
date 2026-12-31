@@ -7,7 +7,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"go.opentelemetry.io/otel/log/global"
+	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/log/noop"
 	sdklog "go.opentelemetry.io/otel/sdk/log"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
@@ -35,15 +35,15 @@ func TestNewLoggerProvider_NoopProvider(t *testing.T) {
 	defer cleanup()
 
 	assert.IsType(t, noop.LoggerProvider{}, lp)
-	assert.Equal(t, lp, global.GetLoggerProvider())
+	assert.Equal(t, lp, otel.GetLoggerProvider())
 }
 
 func TestNewSlogHandler(t *testing.T) {
 	processor := &recordProcessor{}
 	lp := sdklog.NewLoggerProvider(sdklog.WithProcessor(processor))
-	oldProvider := global.GetLoggerProvider()
-	global.SetLoggerProvider(lp)
-	defer global.SetLoggerProvider(oldProvider)
+	oldProvider := otel.GetLoggerProvider()
+	otel.SetLoggerProvider(lp)
+	defer otel.SetLoggerProvider(oldProvider)
 
 	tp := sdktrace.NewTracerProvider()
 	ctx, span := tp.Tracer("test").Start(context.Background(), "test-span")
