@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.1](https://github.com/n-creativesystem/go-packages/compare/lib/trace/v1.3.0...lib/trace/v1.3.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** update opentelemetry-go monorepo to v1.48.0 ([#112](https://github.com/n-creativesystem/go-packages/issues/112)) ([dc13207](https://github.com/n-creativesystem/go-packages/commit/dc1320743bb00e6a04382dde0b5ce4479fa078a7))
+* fix(deps): update opentelemetry-go monorepo のCI失敗を修正 ([#113](https://github.com/n-creativesystem/go-packages/issues/113)) ([a652397](https://github.com/n-creativesystem/go-packages/commit/a652397b3618e2488dfc709e8388d72491c7ee4d))
+
 ## [1.3.0](https://github.com/n-creativesystem/go-packages/compare/lib/trace/v1.2.0...lib/trace/v1.3.0) (2026-10-11)
 
 
